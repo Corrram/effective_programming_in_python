@@ -1,0 +1,7 @@
+# Settings for pytest. The table [tool.pytest] needs pytest 9 or newer;
+# older versions use [tool.pytest.ini_options].
+[tool.pytest]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["slow: tests that take over a second"]
+strict_markers = true
