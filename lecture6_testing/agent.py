@@ -1,3 +1,4 @@
+# agent.py
 import json
 import os
 import platform
@@ -5,8 +6,6 @@ import subprocess
 from pathlib import Path
 
 from openai import OpenAI
-
-from lecture6_testing.lecture7_ai_at_work.ask import ask
 
 KEY_FILE = Path.home() / ".config" / "opencode" / "ufr-key.txt"
 client = OpenAI(
@@ -33,7 +32,12 @@ def run_command(command):
     return done.stdout + done.stderr
 
 
-FUNCTIONS = {"read_file": read_file, "run_command": run_command}
+def list_files(folder):
+    return "\n".join(sorted(entry.name for entry in Path(folder).iterdir()))
+
+
+FUNCTIONS = {"read_file": read_file, "run_command": run_command,
+             "list_files": list_files}
 
 
 # --- What the model is told about the tools ------------------------------
@@ -50,6 +54,8 @@ TOOLS = [
     describe("read_file", "Read a text file of the project.", "path"),
     describe("run_command", "Run a shell command and return its output.",
              "command"),
+    describe("list_files", "List the names of the files in a folder.",
+             "folder"),
 ]
 
 
@@ -69,22 +75,18 @@ def run_tool(name, arguments):
 def agent(task, max_steps=10):
     messages = [{"role": "system", "content": INSTRUCTIONS},
                 {"role": "user", "content": task}]
-    for _ in range(max_steps):
+    for step in range(max_steps):
         response = client.chat.completions.create(
-            model=MODEL,
-            messages=messages,
-            tools=TOOLS,
-        )
+            model=MODEL, messages=messages, tools=TOOLS)
         reply = response.choices[0].message
-        messages.append({"role": "system", "content": reply})
+        messages.append(reply)
         if not reply.tool_calls:        # no tool call: done
             return reply.content
         for call in reply.tool_calls:
             result = run_tool(call.function.name, call.function.arguments)
             messages.append({"role": "tool", "tool_call_id": call.id,
                              "content": result})
-        print(response)
-
+    return "Stopped: step limit reached."
 
 
 if __name__ == "__main__":
