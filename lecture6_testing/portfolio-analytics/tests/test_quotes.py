@@ -34,3 +34,33 @@ def test_fetch_price_asks_the_service(mocker):
     mock_get.assert_called_once_with(
         quotes.API, params={"symbol": "AAPL", "key": "demo"}, timeout=10
     )
+
+# tests/test_quotes.py: added at the end
+
+def test_portfolio_value(monkeypatch):
+    fake_prices = {"AAPL": 200.0, "MSFT": 400.0}
+    monkeypatch.setattr(quotes, "fetch_price",
+                        lambda ticker: fake_prices[ticker])
+
+    value = quotes.portfolio_value({"AAPL": 3, "MSFT": 2})
+
+    assert value == 1400.0      # 3 * 200 + 2 * 400
+
+
+def test_empty_portfolio_is_worth_nothing(mocker):
+    mock_fetch = mocker.patch("portfolio_analytics.quotes.fetch_price")
+
+    assert quotes.portfolio_value({}) == 0
+    mock_fetch.assert_not_called()
+
+
+def test_portfolio_value_asks_once_per_ticker(mocker):
+    mock_fetch = mocker.patch(
+        "portfolio_analytics.quotes.fetch_price", return_value=200.0
+    )
+
+    quotes.portfolio_value({"AAPL": 3, "MSFT": 2})
+
+    assert mock_fetch.call_count == 2
+    mock_fetch.assert_any_call("AAPL")
+    mock_fetch.assert_any_call("MSFT")

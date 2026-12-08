@@ -1,6 +1,6 @@
 """Tests for data.py: the built-in fixture tmp_path."""
 
-from portfolio_analytics.data import load_prices
+from portfolio_analytics.data import load_prices, save_prices
 
 
 def test_load_prices(tmp_path):
