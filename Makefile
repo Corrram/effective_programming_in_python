@@ -21,4 +21,4 @@ clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +
 
 build:
-	uv build
+	cd lecture6_testing/portfolio-analytics && uv build

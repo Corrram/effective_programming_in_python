@@ -10,6 +10,11 @@ __pycache__/
 .idea/
 .vscode/
 
+# build artifacts
+dist/
+*.egg-info/
+**/docs/build/
+
 # pytest and coverage
 .pytest_cache/
 .coverage
