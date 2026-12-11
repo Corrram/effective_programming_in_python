@@ -12,4 +12,14 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "sphinx>=9.2.0",
 ]
+
+[tool.ruff.format]
+exclude = ["tutorials"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebook cells redefine functions on purpose: improved versions of earlier
+# code, and snippets that stand for separate files importing each other.
+"*.ipynb" = ["F811"]

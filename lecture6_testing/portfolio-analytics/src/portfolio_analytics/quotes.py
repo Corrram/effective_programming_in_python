@@ -1,7 +1,9 @@
 import os
+
 import requests
 
 API = "https://api.example.com/quote"
+
 
 def fetch_price(ticker):
     """Current price of one share, from the web service."""
@@ -19,5 +21,6 @@ def position_value(ticker, quantity):
 
 def portfolio_value(positions):
     """Market value of all positions, e.g. {"AAPL": 3, "MSFT": 2}."""
-    return sum(position_value(ticker, quantity)
-               for ticker, quantity in positions.items())
+    return sum(
+        position_value(ticker, quantity) for ticker, quantity in positions.items()
+    )

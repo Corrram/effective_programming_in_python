@@ -1,7 +1,4 @@
-from typing import List, Dict
-
-
-def format_participant_line(rec: Dict) -> str:
+def format_participant_line(rec: dict) -> str:
     return (
         f"{rec['participant_id']:>2}  {rec['name']:<6}  "
         f"group: {rec['group']:<9}  "
@@ -26,9 +23,7 @@ def generate_report(improvements, group_stats):
         lines.append(
             f" - mean raw score: {stats['avg_pre']:.1f} → {stats['avg_post']:.1f}"
         )
-        lines.append(
-            f" - mean improvement index: {stats['avg_improvement_index']:.3f}"
-        )
+        lines.append(f" - mean improvement index: {stats['avg_improvement_index']:.3f}")
         lines.append("")
 
     # Optional: overall comparison between groups
@@ -44,4 +39,3 @@ def generate_report(improvements, group_stats):
         )
 
     return "\n".join(lines)
-

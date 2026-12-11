@@ -1,3 +1,4 @@
+import itertools
 from statistics import mean, stdev
 
 
@@ -10,7 +11,7 @@ def simple_return(start, end):
 
 def period_returns(prices):
     """Returns from each price to the next one."""
-    return [simple_return(a, b) for a, b in zip(prices, prices[1:])]
+    return [simple_return(a, b) for a, b in itertools.pairwise(prices)]
 
 
 def sharpe_ratio(returns, risk_free=0.0):

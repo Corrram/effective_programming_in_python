@@ -8,4 +8,4 @@ import pytest
 @pytest.mark.slow
 @pytest.mark.parametrize("seed", range(8))
 def test_simulation(seed):
-    time.sleep(1)   # stands for a simulation
+    time.sleep(1)  # stands for a simulation

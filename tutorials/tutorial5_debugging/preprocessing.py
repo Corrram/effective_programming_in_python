@@ -1,26 +1,25 @@
-from typing import List, Dict, Optional
 import math
 
 
-def to_int(value: Optional[str]) -> Optional[int]:
+def to_int(value: str | None) -> int | None:
     if value is None:
         return None
     try:
         return int(value)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
 
 
-def to_float(value: Optional[str]) -> Optional[float]:
+def to_float(value: str | None) -> float | None:
     if value is None:
         return None
     try:
         return float(value)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
 
 
-def clean_participants(raw: List[Dict[str, Optional[str]]]) -> List[Dict]:
+def clean_participants(raw: list[dict[str, str | None]]) -> list[dict]:
     """
     Clean and normalize participant records.
 
@@ -30,7 +29,7 @@ def clean_participants(raw: List[Dict[str, Optional[str]]]) -> List[Dict]:
         - group: str ('control' or 'treatment')
         - age: int or None
     """
-    cleaned: List[Dict] = []
+    cleaned: list[dict] = []
 
     for row in raw:
         pid = to_int(row.get("participant_id"))
@@ -57,7 +56,7 @@ def clean_participants(raw: List[Dict[str, Optional[str]]]) -> List[Dict]:
     return cleaned
 
 
-def clean_measurements(raw: List[Dict[str, Optional[str]]]) -> List[Dict]:
+def clean_measurements(raw: list[dict[str, str | None]]) -> list[dict]:
     """
     Clean measurement records.
 
@@ -66,7 +65,7 @@ def clean_measurements(raw: List[Dict[str, Optional[str]]]) -> List[Dict]:
         - session: int
         - score: float
     """
-    cleaned: List[Dict] = []
+    cleaned: list[dict] = []
 
     for row in raw:
         pid = to_int(row.get("participant_id"))

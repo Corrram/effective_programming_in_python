@@ -35,16 +35,17 @@ def test_fetch_price_asks_the_service(mocker):
         quotes.API, params={"symbol": "AAPL", "key": "demo"}, timeout=10
     )
 
+
 # tests/test_quotes.py: added at the end
+
 
 def test_portfolio_value(monkeypatch):
     fake_prices = {"AAPL": 200.0, "MSFT": 400.0}
-    monkeypatch.setattr(quotes, "fetch_price",
-                        lambda ticker: fake_prices[ticker])
+    monkeypatch.setattr(quotes, "fetch_price", lambda ticker: fake_prices[ticker])
 
     value = quotes.portfolio_value({"AAPL": 3, "MSFT": 2})
 
-    assert value == 1400.0      # 3 * 200 + 2 * 400
+    assert value == 1400.0  # 3 * 200 + 2 * 400
 
 
 def test_empty_portfolio_is_worth_nothing(mocker):

@@ -10,9 +10,9 @@ import pytest
 
 @pytest.fixture
 def account():
-    print("  create account")   # setup
-    yield {"cash": 10_000}      # the test runs here
-    print("  delete account")   # teardown
+    print("  create account")  # setup
+    yield {"cash": 10_000}  # the test runs here
+    print("  delete account")  # teardown
 
 
 def test_buy(account):
@@ -22,4 +22,4 @@ def test_buy(account):
 
 def test_sell(account):
     print("  test_sell runs")
-    assert account["cash"] == 0     # fails on purpose
+    assert account["cash"] == 0  # fails on purpose

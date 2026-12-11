@@ -10,13 +10,14 @@ client = OpenAI(
     api_key=os.environ.get("OWUI_KEY") or KEY_FILE.read_text().strip(),
 )
 
+
 def ask(question, model="ufr/chat-fast", instructions=None):
     if instructions is None:
         messages = [{"role": "user", "content": question}]
     else:
         messages = [
             {"role": "system", "content": instructions},
-            {"role": "user", "content": question}
+            {"role": "user", "content": question},
         ]
     response = client.chat.completions.create(
         model=model,
@@ -26,6 +27,10 @@ def ask(question, model="ufr/chat-fast", instructions=None):
 
 
 if __name__ == "__main__":
-    ask("*Name one risk measure for a share portfolio.")
-    ask("*Name one risk measure for a share portfolio.", instructions="answer in at most five words")
+    question = "*Name one risk measure for a share portfolio."
+    ask(question)
+    ask(
+        question,
+        instructions="answer in at most five words",
+    )
     ask("Which files are in the folder in which this program runs?")

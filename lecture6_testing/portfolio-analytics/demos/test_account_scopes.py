@@ -1,6 +1,6 @@
 """Fixture scopes: one database for the whole file, a fresh account per test.
 
-    pytest demos/test_account_scopes.py --setup-show -q
+pytest demos/test_account_scopes.py --setup-show -q
 """
 
 import pytest

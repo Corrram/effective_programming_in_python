@@ -1,8 +1,7 @@
 import csv
-from typing import List, Dict, Optional
 
 
-def load_participants(csv_path: str) -> List[Dict[str, Optional[str]]]:
+def load_participants(csv_path: str) -> list[dict[str, str | None]]:
     """
     Load participant information from CSV.
 
@@ -12,7 +11,7 @@ def load_participants(csv_path: str) -> List[Dict[str, Optional[str]]]:
         - group
         - age
     """
-    records: List[Dict[str, Optional[str]]] = []
+    records: list[dict[str, str | None]] = []
 
     with open(csv_path, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -29,7 +28,7 @@ def load_participants(csv_path: str) -> List[Dict[str, Optional[str]]]:
     return records
 
 
-def load_measurements(csv_path: str) -> List[Dict[str, Optional[str]]]:
+def load_measurements(csv_path: str) -> list[dict[str, str | None]]:
     """
     Load measurement data from CSV.
 
@@ -38,7 +37,7 @@ def load_measurements(csv_path: str) -> List[Dict[str, Optional[str]]]:
         - session
         - score
     """
-    records: List[Dict[str, Optional[str]]] = []
+    records: list[dict[str, str | None]] = []
 
     with open(csv_path, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)

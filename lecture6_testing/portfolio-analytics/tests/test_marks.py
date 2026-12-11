@@ -3,7 +3,6 @@
 import sys
 
 import pytest
-
 from portfolio_analytics.metrics import sharpe_ratio
 
 
@@ -14,13 +13,11 @@ def test_sharpe_ratio_of_two_million_returns():
 
 
 @pytest.mark.skip(reason="drawdown is not implemented yet")
-def test_max_drawdown():
-    ...
+def test_max_drawdown(): ...
 
 
 @pytest.mark.skipif(sys.platform == "win32", reason="needs a Unix shell")
-def test_export_script():
-    ...
+def test_export_script(): ...
 
 
 @pytest.mark.xfail(reason="one return has no volatility, see issue 12")

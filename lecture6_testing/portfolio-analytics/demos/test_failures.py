@@ -7,7 +7,6 @@ For each failure, start at the lines marked with E. Then repair the test
 """
 
 import pytest
-
 from portfolio_analytics import quotes
 from portfolio_analytics.metrics import period_returns, simple_return
 

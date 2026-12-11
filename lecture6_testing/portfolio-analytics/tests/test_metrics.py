@@ -1,7 +1,6 @@
 """Tests for metrics.py: assertions, approx, raises, a fixture and parametrize."""
 
 import pytest
-
 from portfolio_analytics.metrics import period_returns, simple_return
 
 
@@ -28,11 +27,11 @@ def test_start_price_must_be_positive(start):
 
 
 def test_period_returns_of_three_prices():
-    prices = [100, 110, 99]                          # arrange
+    prices = [100, 110, 99]  # arrange
 
-    result = period_returns(prices)                  # act
+    result = period_returns(prices)  # act
 
-    assert result == pytest.approx([0.1, -0.1])      # assert
+    assert result == pytest.approx([0.1, -0.1])  # assert
 
 
 # The fixture `prices` comes from conftest.py.

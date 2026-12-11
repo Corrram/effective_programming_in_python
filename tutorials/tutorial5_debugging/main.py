@@ -1,6 +1,10 @@
-from loader import load_participants, load_measurements
-from preprocessing import clean_participants, clean_measurements
-from stats import index_measurements_by_participant, compute_improvements, aggregate_by_group
+from loader import load_measurements, load_participants
+from preprocessing import clean_measurements, clean_participants
+from stats import (
+    aggregate_by_group,
+    compute_improvements,
+    index_measurements_by_participant,
+)
 from summary import generate_report
 
 
